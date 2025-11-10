@@ -10,15 +10,17 @@
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     
     <!-- Package Information -->
-    <PackageId>YourOrg.ExceptionHandling</PackageId>
+    <PackageId>SimCorpTraining.ExceptionHandling</PackageId>
     <Version>1.0.0</Version>
-    <Authors>Your Organization</Authors>
-    <Company>Your Organization</Company>
+    <Authors>ABishek</Authors>
+    <Company>SimCorp</Company>
     <Product>Exception Handling Library</Product>
     <Description>A comprehensive exception handling library for .NET applications with middleware, custom exceptions, and Problem Details support.</Description>
     <PackageTags>exception;error-handling;middleware;aspnetcore;problemdetails</PackageTags>
-    <RepositoryUrl>https://github.com/yourorg/exception-handling</RepositoryUrl>
+    <PackageProjectUrl>https://dev.azure.com/kmanzoor/hello-world/_git/dotnetfeed</PackageProjectUrl>
+    <RepositoryUrl>https://dev.azure.com/kmanzoor/hello-world/_git/dotnetfeed</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright © SimCorp 2025</Copyright>
   </PropertyGroup>
 
   <ItemGroup>

@@ -16,7 +16,7 @@ A comprehensive, production-ready exception handling library for .NET 10 applica
 
 ### From NuGet (once published)
 ```bash
-dotnet add package YourOrg.ExceptionHandling
+dotnet add package SimCorpTraining.ExceptionHandling
 ```
 
 ### From Local Source
@@ -402,6 +402,28 @@ Contributions are welcome! Please follow these guidelines:
 
 MIT License - see LICENSE file for details
 
+## Publishing to Azure Artifacts
+
+This package is published to Azure DevOps Artifacts feed. See [PUBLISHING.md](PUBLISHING.md) for detailed instructions.
+
+**Quick publish with PAT:**
+```powershell
+.\setup-and-publish.ps1 -PatToken "YOUR_PAT_TOKEN"
+```
+
+**Quick publish with Service Principal:**
+```powershell
+.\setup-and-publish.ps1 -ServicePrincipalId "sp-id" -ServicePrincipalKey "sp-secret" -TenantId "tenant-id"
+```
+
+See [SERVICE-PRINCIPAL-SETUP.md](SERVICE-PRINCIPAL-SETUP.md) for Service Principal configuration.
+
+**Feed Information:**
+- Organization: kmanzoor
+- Project: hello-world
+- Feed: orgexceptionhandling (public, project-scoped)
+- Feed URL: https://pkgs.dev.azure.com/kmanzoor/hello-world/_packaging/orgexceptionhandling/nuget/v3/index.json
+
 ## Support
 
 For issues, questions, or contributions, please contact your organization's development team or create an issue in the repository.
@@ -409,5 +431,5 @@ For issues, questions, or contributions, please contact your organization's deve
 ---
 
 **Version:** 1.0.0  
-**Target Framework:** .NET 10  
+**Target Framework:** .NET 9.0  
 **Maintained by:** Your Organization

@@ -1,0 +1,109 @@
+# Azure Pipelines CI/CD for Exception Handling Library
+# 
+# This pipeline:
+# 1. Builds the SimCorpTraining.ExceptionHandling library
+# 2. Runs unit tests with code coverage
+# 3. Creates a NuGet package
+# 4. Publishes to Azure Artifacts feed: orgexceptionhandling
+#
+# Authentication: Uses built-in Azure Pipelines service connection (no PAT needed)
+
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    include:
+    - src/**
+    - tests/**
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  projectPath: 'src/ExceptionHandling/ExceptionHandling.csproj'
+  feedName: 'orgexceptionhandling'
+
+stages:
+- stage: Build
+  displayName: 'Build and Test'
+  jobs:
+  - job: BuildJob
+    displayName: 'Build, Test, and Package'
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Install .NET 9 SDK'
+      inputs:
+        packageType: 'sdk'
+        version: '9.x'
+        
+    - task: DotNetCoreCLI@2
+      displayName: 'Restore dependencies'
+      inputs:
+        command: 'restore'
+        projects: 'ExceptionHandling.sln'
+        feedsToUse: 'select'
+        vstsFeed: 'hello-world/orgexceptionhandling'
+        
+    - task: DotNetCoreCLI@2
+      displayName: 'Build solution'
+      inputs:
+        command: 'build'
+        projects: 'ExceptionHandling.sln'
+        arguments: '--configuration $(buildConfiguration) --no-restore'
+        
+    - task: DotNetCoreCLI@2
+      displayName: 'Run unit tests'
+      inputs:
+        command: 'test'
+        projects: 'tests/**/*.csproj'
+        arguments: '--configuration $(buildConfiguration) --no-build --collect:"XPlat Code Coverage"'
+        
+    - task: PublishCodeCoverageResults@1
+      displayName: 'Publish code coverage'
+      inputs:
+        codeCoverageTool: 'Cobertura'
+        summaryFileLocation: '$(Agent.TempDirectory)/**/*coverage.cobertura.xml'
+        
+    - task: DotNetCoreCLI@2
+      displayName: 'Pack NuGet package'
+      inputs:
+        command: 'pack'
+        packagesToPack: '$(projectPath)'
+        configuration: '$(buildConfiguration)'
+        nobuild: true
+        versioningScheme: 'off'
+        packDirectory: '$(Build.ArtifactStagingDirectory)'
+        
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish package artifact'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'packages'
+        publishLocation: 'Container'
+
+- stage: Publish
+  displayName: 'Publish to Feed'
+  dependsOn: Build
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - job: PublishJob
+    displayName: 'Push Package to Azure Artifacts'
+    steps:
+    - task: DownloadBuildArtifacts@0
+      displayName: 'Download package artifact'
+      inputs:
+        buildType: 'current'
+        downloadType: 'single'
+        artifactName: 'packages'
+        downloadPath: '$(System.ArtifactsDirectory)'
+        
+    - task: NuGetCommand@2
+      displayName: 'Push package to Azure Artifacts'
+      inputs:
+        command: 'push'
+        packagesToPush: '$(System.ArtifactsDirectory)/packages/*.nupkg'
+        nuGetFeedType: 'internal'
+        publishVstsFeed: 'hello-world/orgexceptionhandling'
+        allowPackageConflicts: false
