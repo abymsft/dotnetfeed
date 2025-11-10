@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    
+    <!-- Package Information -->
+    <PackageId>YourOrg.ExceptionHandling</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Your Organization</Authors>
+    <Company>Your Organization</Company>
+    <Product>Exception Handling Library</Product>
+    <Description>A comprehensive exception handling library for .NET applications with middleware, custom exceptions, and Problem Details support.</Description>
+    <PackageTags>exception;error-handling;middleware;aspnetcore;problemdetails</PackageTags>
+    <RepositoryUrl>https://github.com/yourorg/exception-handling</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>
